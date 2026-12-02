@@ -1,6 +1,25 @@
 import React from 'react';
 import { Index } from 'ts-functional/dist/types';
 
+const formatValue = (value: any) => {
+    if (value === null || value === undefined) {
+        return "";
+    }
+    if (typeof value === "string") {
+        return value.includes("\n")
+            ? <pre style={{ whiteSpace: "pre-wrap", margin: 0, fontFamily: "monospace" }}>{value}</pre>
+            : value;
+    }
+    if (typeof value === "object") {
+        try {
+            return <pre style={{ whiteSpace: "pre-wrap", margin: 0, fontFamily: "monospace" }}>{JSON.stringify(value, null, 2)}</pre>;
+        } catch {
+            return String(value);
+        }
+    }
+    return String(value);
+};
+
 export const ErrorReport = (props:Index<any>) => <>
     <style>
         {`
@@ -11,6 +30,7 @@ export const ErrorReport = (props:Index<any>) => <>
             th, td {
                 padding: 5px;
                 text-align: left;
+                vertical-align: top;
             }
             tbody tr:nth-child(odd) {
                 background-color: #f2f2f2;
@@ -33,7 +53,7 @@ export const ErrorReport = (props:Index<any>) => <>
                 {Object.keys(props).map((key) => 
                     <tr key={key}>
                         <td>{key}</td>
-                        <td>{props[key]}</td>
+                        <td>{formatValue(props[key])}</td>
                     </tr>
                 )}
             </tbody>
